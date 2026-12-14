@@ -1,121 +1,72 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+
+import { Canvas } from '@react-three/fiber'
+import { OrbitControls, Environment } from '@react-three/drei'
 import './App.css'
 
-function App() {
-  const [count, setCount] = useState(0)
-
+function TurbineBlade() {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <group rotation={[0, 0, -0.25]}>
+      {/* Blade root */}
+      <mesh position={[0, -1.1, 0]}>
+        <boxGeometry args={[0.55, 0.65, 0.22]} />
+        <meshStandardMaterial color="#64748b" metalness={0.7} roughness={0.3} />
+      </mesh>
+
+      {/* Main blade body - temporary simplified geometry */}
+      <mesh position={[0, 0.15, 0]} rotation={[0, 0, -0.12]}>
+        <boxGeometry args={[0.32, 2.0, 0.12]} />
+        <meshStandardMaterial
+          color="#38bdf8"
+          metalness={0.65}
+          roughness={0.25}
+        />
+      </mesh>
+
+      {/* Blade tip */}
+      <mesh position={[-0.12, 1.25, 0]}>
+        <coneGeometry args={[0.16, 0.35, 4]} />
+        <meshStandardMaterial color="#7dd3fc" metalness={0.6} roughness={0.3} />
+      </mesh>
+    </group>
+  )
+}
+
+function App() {
+  return (
+    <main className="app">
+      <header className="topbar">
+        <h1>AeroTwin</h1>
+        <span>THERMAL DIGITAL TWIN</span>
+      </header>
+
+      <section className="workspace">
+        <div className="heading">
+          <p>PROJECT / VISUALIZATION</p>
+          <h2>3D Turbine Blade Model</h2>
+          <span>Initial geometry preview · Thermal simulation coming next</span>
         </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
+
+        <div className="canvas-container">
+          <Canvas camera={{ position: [3, 2, 5], fov: 45 }}>
+            <ambientLight intensity={1.2} />
+            <directionalLight position={[5, 5, 5]} intensity={2} />
+            <TurbineBlade />
+            <OrbitControls
+              enableDamping
+              enablePan
+              mouseButtons={{
+                LEFT: 0,
+                MIDDLE: 1,
+                RIGHT: 2,
+              }}
+            />
+            <Environment preset="studio" />
+          </Canvas>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+
+        <p className="hint">Drag to rotate · Two-finger scroll to zoom · Right-drag to pan</p>
       </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+    </main>
   )
 }
 
