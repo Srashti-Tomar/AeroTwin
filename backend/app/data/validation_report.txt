@@ -1,0 +1,43 @@
+AeroTwin Synthetic Analytical Heat-Equation Dataset Validation
+Dataset name: AeroTwin normalized 3D transient heat-equation benchmark
+Dataset source: Self-generated synthetic analytical data; not real turbine sensor measurements.
+Number of samples: 20000
+Random seed: 42 (generation and split)
+Analytical equation: T(x,y,z,t) = exp(-3 alpha pi^2 t) sin(pi x) sin(pi y) sin(pi z)
+Alpha: 0.1
+Units/normalization: x, y, z, t, and T are dimensionless; x,y,z,t in [0,1].
+Benchmark: normalized mathematical cube, not turbine-blade geometry; homogeneous/isotropic material, constant diffusivity, no internal heat generation, zero Dirichlet boundaries.
+
+Validation checks:
+[PASS] Expected column names and order: Found ['x', 'y', 'z', 't', 'T']
+[PASS] All dataset rows contain five numeric values: All rows parsed
+[PASS] Exactly 20,000 data rows: Found 20000 rows
+[PASS] No missing values: Found 0 empty cells
+[PASS] No duplicate dataset rows: Found 0 duplicate rows
+[PASS] All dataset values are finite: All parsed values are finite
+[PASS] x, y, z, and t are within [0, 1]: All coordinates and times are in range
+[PASS] Temperature is finite and within [0, 1]: All temperatures are in range
+[PASS] Temperature matches analytical heat equation: 0 mismatched rows using rtol=1e-9 and atol=1e-12
+[PASS] train.csv: expected columns and order: Expected columns are present in order
+[PASS] train.csv: all values numeric and finite: All values are numeric and finite
+[PASS] train.csv: x, y, z, and t are within [0, 1]: All coordinates and times are in range
+[PASS] train.csv: temperature is within [0, 1]: All temperatures are finite and in range
+[PASS] validation.csv: expected columns and order: Expected columns are present in order
+[PASS] validation.csv: all values numeric and finite: All values are numeric and finite
+[PASS] validation.csv: x, y, z, and t are within [0, 1]: All coordinates and times are in range
+[PASS] validation.csv: temperature is within [0, 1]: All temperatures are finite and in range
+[PASS] test.csv: expected columns and order: Expected columns are present in order
+[PASS] test.csv: all values numeric and finite: All values are numeric and finite
+[PASS] test.csv: x, y, z, and t are within [0, 1]: All coordinates and times are in range
+[PASS] test.csv: temperature is within [0, 1]: All temperatures are finite and in range
+[PASS] Split files exist and preserve the five-column schema: All three split files exist and use the expected schema
+[PASS] Split row counts are 14,000 / 3,000 / 3,000: train.csv: 14000 (expected 14000); validation.csv: 3000 (expected 3000); test.csv: 3000 (expected 3000)
+[PASS] Split counts add to 20,000: Combined split count is 20000
+[PASS] Splits contain no overlapping samples: No sample appears in more than one split
+[PASS] Splits partition the dataset without omissions or additions: Combined split samples exactly match the source dataset
+
+Split counts:
+- train.csv: 14000 (expected 14000)
+- validation.csv: 3000 (expected 3000)
+- test.csv: 3000 (expected 3000)
+Overall status: PASS
