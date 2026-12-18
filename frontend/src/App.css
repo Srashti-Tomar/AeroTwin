@@ -129,3 +129,117 @@ body {
     line-height: 1.5;
   }
 }
+
+
+.temperature-panel {
+  margin-top: 32px;
+  padding: 24px;
+  border: 1px solid rgba(84, 132, 174, 0.35);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #101e30, #0b1320);
+}
+
+.field-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.field-eyebrow {
+  margin: 0 0 8px;
+  color: #62c5ee;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.field-heading h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.field-tag {
+  padding: 7px 10px;
+  border: 1px solid rgba(98, 197, 238, 0.35);
+  border-radius: 20px;
+  color: #62c5ee;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+.field-description,
+.field-status,
+.field-error {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.field-error {
+  color: #fca5a5;
+}
+
+.heatmap {
+  display: grid;
+  width: min(100%, 560px);
+  aspect-ratio: 1;
+  margin: 24px auto;
+  overflow: hidden;
+  border: 1px solid rgba(219, 234, 254, 0.2);
+  border-radius: 8px;
+}
+
+.heatmap-cell {
+  min-width: 0;
+  min-height: 0;
+}
+
+.heatmap-legend {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.legend-gradient {
+  width: 180px;
+  height: 10px;
+  border-radius: 10px;
+  background: linear-gradient(to right, hsl(240, 85%, 52%), hsl(0, 85%, 52%));
+}
+
+.field-metadata {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 24px;
+  margin-top: 24px;
+  color: #cbd5e1;
+  font-size: 12px;
+}
+
+.field-note {
+  margin: 20px 0 0;
+  color: #71839a;
+  text-align: center;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .temperature-panel {
+    padding: 16px;
+  }
+
+  .field-heading h3 {
+    font-size: 17px;
+  }
+
+  .field-tag {
+    font-size: 8px;
+  }
+
+  .field-metadata {
+    gap: 10px 14px;
+  }
+}

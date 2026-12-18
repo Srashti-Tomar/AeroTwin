@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import * as THREE from 'three'
 import { Canvas } from '@react-three/fiber'
 import { OrbitControls, Environment } from '@react-three/drei'
+import TemperatureFieldPanel from './components/TemperatureFieldPanel'
 import './App.css'
 
 const SPAN_STATIONS = 32
@@ -144,7 +145,7 @@ function App() {
             <Environment preset="studio" />
           </Canvas>
         </div>
-
+        <TemperatureFieldPanel />
         <p className="hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
       </section>
     </main>

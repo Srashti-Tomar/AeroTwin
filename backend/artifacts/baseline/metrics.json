@@ -1,0 +1,22 @@
+{
+  "model": "TemperatureMLP",
+  "device": "CPU",
+  "dataset": "synthetic analytical heat-equation benchmark",
+  "training_samples": 14000,
+  "validation_samples": 3000,
+  "test_samples": 3000,
+  "best_epoch": 99,
+  "best_validation_mse": 0.000248089037835598,
+  "test_metrics": {
+    "mse": 0.00024992946286996206,
+    "mae": 0.010832239309946695,
+    "rmse": 0.015809157563575676
+  },
+  "training_config": {
+    "batch_size": 512,
+    "learning_rate": 0.001,
+    "maximum_epochs": 100,
+    "early_stopping_patience": 12,
+    "seed": 42
+  }
+}
