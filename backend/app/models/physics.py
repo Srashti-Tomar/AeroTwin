@@ -1,15 +1,13 @@
-
 """Physics utilities for the 3D transient heat equation."""
 
 import torch
 
 
-def heat_equation_residual(
+def heat_equation_derivatives(
     model: torch.nn.Module,
     inputs: torch.Tensor,
-    alpha: float = 0.1,
-) -> torch.Tensor:
-    """Calculate the residual of T_t = alpha * (T_xx + T_yy + T_zz).
+) -> dict[str, torch.Tensor]:
+    """Calculate T_t and second spatial derivatives.
 
     Input columns must be ordered as x, y, z, t.
     """
@@ -35,10 +33,9 @@ def heat_equation_residual(
         create_graph=True,
     )[0]
 
-    temperature_t = first_derivatives[:, 3:4]
-    laplacian = torch.zeros_like(temperature_t)
+    derivatives = {"T_t": first_derivatives[:, 3:4]}
 
-    for axis in range(3):
+    for axis, name in enumerate(("T_xx", "T_yy", "T_zz")):
         first_derivative = first_derivatives[:, axis : axis + 1]
 
         second_derivative = torch.autograd.grad(
@@ -48,9 +45,26 @@ def heat_equation_residual(
             create_graph=True,
         )[0][:, axis : axis + 1]
 
-        laplacian = laplacian + second_derivative
+        derivatives[name] = second_derivative
 
-    return temperature_t - alpha * laplacian
+    return derivatives
+
+
+def heat_equation_residual(
+    model: torch.nn.Module,
+    inputs: torch.Tensor,
+    alpha: float = 0.1,
+) -> torch.Tensor:
+    """Calculate the residual of T_t = alpha * (T_xx + T_yy + T_zz)."""
+    derivatives = heat_equation_derivatives(model, inputs)
+
+    laplacian = (
+        derivatives["T_xx"]
+        + derivatives["T_yy"]
+        + derivatives["T_zz"]
+    )
+
+    return derivatives["T_t"] - alpha * laplacian
 
 
 def heat_equation_physics_loss(

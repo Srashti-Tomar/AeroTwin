@@ -1,4 +1,3 @@
-
 """Tests for the 3D heat-equation physics utilities."""
 
 import math
@@ -8,9 +7,13 @@ import torch
 from torch import nn
 
 from app.models import (
+    heat_equation_derivatives,
     heat_equation_physics_loss,
     heat_equation_residual,
 )
+
+
+ALPHA = 0.1
 
 
 class AnalyticalHeatModel(nn.Module):
@@ -19,14 +22,43 @@ class AnalyticalHeatModel(nn.Module):
     def forward(self, inputs: torch.Tensor) -> torch.Tensor:
         x, y, z, t = inputs.split(1, dim=1)
 
-        alpha = 0.1
-        decay = torch.exp(-3 * alpha * math.pi**2 * t)
+        decay = torch.exp(-3 * ALPHA * math.pi**2 * t)
 
         return (
             decay
             * torch.sin(math.pi * x)
             * torch.sin(math.pi * y)
             * torch.sin(math.pi * z)
+        )
+
+
+def test_analytical_derivatives_match_exact_solution() -> None:
+    model = AnalyticalHeatModel()
+    inputs = torch.rand(16, 4, dtype=torch.float64)
+
+    derivatives = heat_equation_derivatives(model, inputs)
+
+    x, y, z, t = inputs.split(1, dim=1)
+    temperature = (
+        torch.exp(-3 * ALPHA * math.pi**2 * t)
+        * torch.sin(math.pi * x)
+        * torch.sin(math.pi * y)
+        * torch.sin(math.pi * z)
+    )
+
+    expected = {
+        "T_t": -3 * ALPHA * math.pi**2 * temperature,
+        "T_xx": -(math.pi**2) * temperature,
+        "T_yy": -(math.pi**2) * temperature,
+        "T_zz": -(math.pi**2) * temperature,
+    }
+
+    for name, expected_value in expected.items():
+        assert torch.allclose(
+            derivatives[name],
+            expected_value,
+            atol=1e-10,
+            rtol=1e-10,
         )
 
 
