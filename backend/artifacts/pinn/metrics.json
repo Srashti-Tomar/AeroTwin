@@ -1,0 +1,24 @@
+{
+  "model": "TemperatureMLP PINN",
+  "device": "CPU",
+  "dataset": "synthetic analytical heat-equation benchmark",
+  "best_epoch": 44,
+  "best_validation_mse": 0.0010626070434227586,
+  "test_metrics": {
+    "mse": 0.0010952579323202372,
+    "mae": 0.02024584636092186,
+    "rmse": 0.03309468132978828
+  },
+  "physics": {
+    "equation": "T_t = alpha * (T_xx + T_yy + T_zz)",
+    "alpha": 0.1,
+    "initial_condition": "sin(pi*x) * sin(pi*y) * sin(pi*z)",
+    "boundary_condition": "T = 0 on all six faces"
+  },
+  "loss_weights": {
+    "data": 1.0,
+    "pde": 0.1,
+    "initial": 0.1,
+    "boundary": 0.1
+  }
+}

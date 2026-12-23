@@ -1,0 +1,17 @@
+{
+  "model": "TemperatureMLP PINN",
+  "checkpoint_epoch": 44,
+  "dataset": "synthetic analytical heat-equation benchmark",
+  "evaluation_points": 2000,
+  "alpha": 0.1,
+  "test_metrics": {
+    "mse": 0.0010952579323202372,
+    "mae": 0.02024584636092186,
+    "rmse": 0.03309468132978828
+  },
+  "physics_metrics": {
+    "pde_residual_mse": 0.007347282022237778,
+    "initial_condition_mse": 0.008426466956734657,
+    "boundary_condition_mse": 0.0026135784573853016
+  }
+}
