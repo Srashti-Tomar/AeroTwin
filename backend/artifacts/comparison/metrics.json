@@ -1,0 +1,34 @@
+{
+  "dataset": "synthetic analytical heat-equation benchmark",
+  "reference": "analytical solution computed from x, y, z, t",
+  "device": "CPU",
+  "alpha": 0.1,
+  "test_samples": 3000,
+  "pde_evaluation": {
+    "point_count": 2000,
+    "seed": 2026,
+    "points_shared_by_models": true
+  },
+  "models": {
+    "baseline": {
+      "checkpoint": "artifacts/baseline/best_model.pt",
+      "checkpoint_epoch": 99,
+      "test_metrics": {
+        "mse": 0.0002499294641893357,
+        "mae": 0.010832239873707294,
+        "rmse": 0.01580915760530382
+      },
+      "pde_residual_mse": 0.036102961748838425
+    },
+    "pinn": {
+      "checkpoint": "artifacts/pinn/best_pinn_model.pt",
+      "checkpoint_epoch": 44,
+      "test_metrics": {
+        "mse": 0.001095258048735559,
+        "mae": 0.02024584636092186,
+        "rmse": 0.03309468308861046
+      },
+      "pde_residual_mse": 0.007836108095943928
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "dataset": "synthetic analytical heat-equation benchmark",
+  "evaluation_method": {
+    "description": "Evaluation grids are independently generated deterministic Cartesian products, not sampled from training or held-out CSV rows. PDE residuals use the shared heat_equation_residual implementation in chunks.",
+    "grid_source": "Independently generated; no training or held-out CSV rows are read or sampled.",
+    "device": "CPU",
+    "alpha": 0.1,
+    "pde_grid_sampling": "For each axis, use linspace(0, 1, resolution + 2)[1:-1] to exclude both endpoints.",
+    "grid_resolution": {
+      "x": 21,
+      "y": 21,
+      "z": 21,
+      "t": 11
+    },
+    "initial_condition_grid_resolution": {
+      "x": 21,
+      "y": 21,
+      "z": 21,
+      "t": 1
+    },
+    "boundary_condition_grid_resolution_per_face": {
+      "spatial_axis_1": 21,
+      "spatial_axis_2": 21,
+      "t": 11
+    },
+    "pde_chunk_size": 512,
+    "sample_counts": {
+      "pde_residual": 101871,
+      "initial_condition": 9261,
+      "boundary_condition": 26422
+    },
+    "boundary_points_deduplicated": true,
+    "boundary_faces": [
+      "x=0",
+      "x=1",
+      "y=0",
+      "y=1",
+      "z=0",
+      "z=1"
+    ]
+  },
+  "models": {
+    "baseline": {
+      "checkpoint_path": "artifacts/baseline/best_model.pt",
+      "checkpoint_epoch": 99,
+      "pde_residual_mse": 0.029675468961452806,
+      "initial_condition_mse": 0.002475194400176406,
+      "boundary_condition_mse": 0.0008994201780296862
+    },
+    "pinn": {
+      "checkpoint_path": "artifacts/pinn/best_pinn_model.pt",
+      "checkpoint_epoch": 44,
+      "pde_residual_mse": 0.006049104384863149,
+      "initial_condition_mse": 0.008603825233876705,
+      "boundary_condition_mse": 0.0027320729568600655
+    }
+  }
+}
