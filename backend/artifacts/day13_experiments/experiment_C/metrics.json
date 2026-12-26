@@ -1,0 +1,51 @@
+{
+  "experiment": "C",
+  "checkpoint_path": "artifacts/day13_experiments/experiment_C/best_model.pt",
+  "best_epoch": 95,
+  "validation_metrics": {
+    "mse": 0.000328546593664214,
+    "mae": 0.011923449113965034,
+    "rmse": 0.018125854287845692
+  },
+  "component_losses_at_best_epoch": {
+    "data": 0.00039196926289670434,
+    "pde": 0.0077620541976232615,
+    "initial": 0.0028061818780510555,
+    "boundary": 0.0011065154456965892,
+    "total": 0.0009757068556999522
+  },
+  "loss_weights": {
+    "data": 1.0,
+    "pde": 0.05,
+    "initial": 0.05,
+    "boundary": 0.05
+  },
+  "training_configuration": {
+    "seed": 42,
+    "device": "CPU",
+    "learning_rate": 0.001,
+    "batch_size": 512,
+    "collocation_batch_size": 128,
+    "maximum_epochs": 100,
+    "early_stopping_patience": 15,
+    "alpha": 0.1
+  },
+  "physics_metrics": {
+    "pde_residual_mse": 0.010309330470860004,
+    "initial_condition_mse": 0.0026776837185025215,
+    "boundary_condition_mse": 0.0011208922369405627
+  },
+  "physics_evaluation": {
+    "generation_seed": 2026,
+    "counts": {
+      "pde_residual": 2000,
+      "initial_condition": 2000,
+      "boundary_condition": 1998,
+      "boundary_per_face": 333
+    },
+    "pde_sampling": "uniform CPU points scaled strictly inside (0, 1)",
+    "initial_sampling": "uniform x, y, z with t fixed to 0",
+    "boundary_sampling": "uniform samples on all six faces, including t=0 and t=1"
+  },
+  "training_history_path": "artifacts/day13_experiments/experiment_C/training_history.csv"
+}

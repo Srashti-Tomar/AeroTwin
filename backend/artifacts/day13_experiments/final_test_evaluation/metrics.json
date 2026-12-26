@@ -1,0 +1,16 @@
+{
+  "model": "TemperatureMLP PINN",
+  "experiment": "Day 13 Experiment A",
+  "experiment_id": "A",
+  "checkpoint_path": "artifacts/day13_experiments/experiment_A/best_model.pt",
+  "checkpoint_epoch": 100,
+  "dataset_description": "Synthetic analytical heat-equation benchmark; held-out test split.",
+  "test_sample_count": 3000,
+  "alpha": 0.1,
+  "device": "CPU",
+  "test_metrics": {
+    "mse": 0.0002705443766899407,
+    "mae": 0.010416543111205101,
+    "rmse": 0.01644823323916404
+  }
+}
