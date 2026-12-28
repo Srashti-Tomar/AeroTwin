@@ -41,6 +41,37 @@ describe('temperatureToColor', () => {
       RangeError,
     )
   })
+  it('rejects NaN temperature values', () => {
+    assert.throws(
+      () => temperatureToColor(Number.NaN, 0, 100),
+      RangeError,
+    )
+  })
+
+  it('rejects infinite temperature values', () => {
+    assert.throws(
+      () => temperatureToColor(Number.POSITIVE_INFINITY, 0, 100),
+      RangeError,
+    )
+  })
+
+  it('rejects non-finite range boundaries', () => {
+    assert.throws(() => temperatureToColor(50, Number.NaN, 100), RangeError)
+    assert.throws(() => temperatureToColor(50, 0, Number.POSITIVE_INFINITY), RangeError)
+  })
+
+  it('rejects equal minimum and maximum values', () => {
+    assert.throws(
+      () => temperatureToColor(50, 50, 50),
+      RangeError,
+    )
+  })
+
+  it('maps the one-third gradient point to green', () => {
+    const color = temperatureToColor(100 / 3, 0, 100)
+
+    assert.equal(color.getHexString(), '00ff00')
+  })
 })
 
 describe('createTemperatureMaterial', () => {
