@@ -1,0 +1,103 @@
+{
+  "summary": {
+    "total_sensors": 8,
+    "total_readings": 160,
+    "valid_readings": 154,
+    "missing_readings": 6,
+    "missing_percentage": 3.75,
+    "good_sensors": 7,
+    "warning_sensors": 1,
+    "sensors_without_valid_readings": 0
+  },
+  "missing_warning_threshold_percentage": 10.0,
+  "sensors": [
+    {
+      "sensor_id": "S001",
+      "total_readings": 20,
+      "valid_readings": 19,
+      "missing_readings": 1,
+      "missing_percentage": 5.0,
+      "min_temperature": 0.009985209368249258,
+      "max_temperature": 0.27074483229952767,
+      "mean_temperature": 0.09605405203758532,
+      "status": "GOOD"
+    },
+    {
+      "sensor_id": "S002",
+      "total_readings": 20,
+      "valid_readings": 19,
+      "missing_readings": 1,
+      "missing_percentage": 5.0,
+      "min_temperature": -0.015328514679531911,
+      "max_temperature": 0.022007973313176478,
+      "mean_temperature": 0.0061098205567915965,
+      "status": "GOOD"
+    },
+    {
+      "sensor_id": "S003",
+      "total_readings": 20,
+      "valid_readings": 19,
+      "missing_readings": 1,
+      "missing_percentage": 5.0,
+      "min_temperature": 0.00479321033210741,
+      "max_temperature": 0.17342568519513782,
+      "mean_temperature": 0.05522232627591701,
+      "status": "GOOD"
+    },
+    {
+      "sensor_id": "S004",
+      "total_readings": 20,
+      "valid_readings": 20,
+      "missing_readings": 0,
+      "missing_percentage": 0.0,
+      "min_temperature": 0.008960513486839117,
+      "max_temperature": 0.1950221164238615,
+      "mean_temperature": 0.06612513463351202,
+      "status": "GOOD"
+    },
+    {
+      "sensor_id": "S005",
+      "total_readings": 20,
+      "valid_readings": 17,
+      "missing_readings": 3,
+      "missing_percentage": 15.0,
+      "min_temperature": 0.028429966444963407,
+      "max_temperature": 0.45858835457329455,
+      "mean_temperature": 0.15519385826100757,
+      "status": "WARNING"
+    },
+    {
+      "sensor_id": "S006",
+      "total_readings": 20,
+      "valid_readings": 20,
+      "missing_readings": 0,
+      "missing_percentage": 0.0,
+      "min_temperature": -0.01354659394018716,
+      "max_temperature": 0.13683627428762724,
+      "mean_temperature": 0.042389203037839204,
+      "status": "GOOD"
+    },
+    {
+      "sensor_id": "S007",
+      "total_readings": 20,
+      "valid_readings": 20,
+      "missing_readings": 0,
+      "missing_percentage": 0.0,
+      "min_temperature": 0.008619830213354385,
+      "max_temperature": 0.3170132269813421,
+      "mean_temperature": 0.10599368173624193,
+      "status": "GOOD"
+    },
+    {
+      "sensor_id": "S008",
+      "total_readings": 20,
+      "valid_readings": 20,
+      "missing_readings": 0,
+      "missing_percentage": 0.0,
+      "min_temperature": -0.0070584106537802125,
+      "max_temperature": 0.035565291423443994,
+      "mean_temperature": 0.010094278310390165,
+      "status": "GOOD"
+    }
+  ]
+}
